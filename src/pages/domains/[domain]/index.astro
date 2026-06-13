@@ -16,6 +16,7 @@ const paths = (await getCollection("learning-paths"))
   .sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
 const resources = (await getCollection("resources"))
   .filter((resource) => entrySlug(refId(resource.data.domainSlug)) === domainSlug);
+const hasPaths = paths.length > 0;
 ---
 
 <BaseLayout title={domain.data.name} description={domain.data.summary}>
@@ -33,9 +34,11 @@ const resources = (await getCollection("resources"))
       </div>
       <div class="rounded-[24px] border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-hard-md)]">
         <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Start here</p>
-        <h2 class="mt-3 text-3xl font-black">先选一条真实学习路径</h2>
+        <h2 class="mt-3 text-3xl font-black">{hasPaths ? "先选一条真实学习路径" : "先从可靠资源节点开始"}</h2>
         <p class="mt-4 leading-7 text-[var(--color-muted)]">
-          AI 学习很容易被课程、工具和概念淹没。这里优先展示可照着做的路径，再把资源作为路径中的节点。
+          {hasPaths
+            ? "这里优先展示可照着做的路径，再把资源作为路径中的节点。"
+            : "这个领域的学习路径还在沉淀中，先把高频、可靠、能直接用于查证的工具放出来。"}
         </p>
         <div class="mt-5 flex gap-3">
           <a class="rounded-full border-2 border-[var(--color-border)] bg-[var(--color-primary)] px-4 py-2 font-bold text-white shadow-[var(--shadow-hard-sm)]" href={`/domains/${domainSlug}/paths`}>
@@ -51,26 +54,43 @@ const resources = (await getCollection("resources"))
     <section class="mx-auto max-w-7xl px-5 pb-12">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Recommended paths</p>
-          <h2 class="mt-2 text-3xl font-black">推荐路径</h2>
+          <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">{hasPaths ? "Recommended paths" : "Resource nodes"}</p>
+          <h2 class="mt-2 text-3xl font-black">{hasPaths ? "推荐路径" : "先收集到的资源节点"}</h2>
         </div>
         <p class="font-mono text-sm font-black">{paths.length} paths / {resources.length} resource nodes</p>
       </div>
-      <div class="grid gap-5 lg:grid-cols-3">
-        {paths.map((path) => (
-          <PathCard
-            href={`/domains/${domainSlug}/paths/${entrySlug(path.id)}`}
-            title={path.data.title}
-            subtitle={path.data.subtitle}
-            authorRole={path.data.authorRole}
-            targetLearner={path.data.targetLearner}
-            estimatedTime={path.data.estimatedTime}
-            difficulty={path.data.difficulty}
-            copyability={path.data.copyability}
-            outcomes={path.data.outcomes}
-          />
-        ))}
-      </div>
+      {
+        hasPaths ? (
+          <div class="grid gap-5 lg:grid-cols-3">
+            {paths.map((path) => (
+              <PathCard
+                href={`/domains/${domainSlug}/paths/${entrySlug(path.id)}`}
+                title={path.data.title}
+                subtitle={path.data.subtitle}
+                authorRole={path.data.authorRole}
+                targetLearner={path.data.targetLearner}
+                estimatedTime={path.data.estimatedTime}
+                difficulty={path.data.difficulty}
+                copyability={path.data.copyability}
+                outcomes={path.data.outcomes}
+              />
+            ))}
+          </div>
+        ) : (
+          <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {resources.map((resource) => (
+              <a class="rounded-2xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-hard-sm)] hover:bg-white" href={`/domains/${domainSlug}/resources/${entrySlug(resource.id)}`}>
+                <div class="flex flex-wrap gap-2">
+                  <span class="rounded-full border-2 border-[var(--color-border)] bg-[var(--color-accent)] px-2 py-1 font-mono text-xs font-black">{resource.data.stage}</span>
+                  <span class="rounded-full border-2 border-[var(--color-border)] bg-white px-2 py-1 font-mono text-xs font-black">{resource.data.format}</span>
+                </div>
+                <h3 class="mt-4 text-2xl font-black">{resource.data.title}</h3>
+                <p class="mt-3 leading-7 text-[var(--color-muted)]">{resource.data.summary}</p>
+              </a>
+            ))}
+          </div>
+        )
+      }
     </section>
   </main>
 </BaseLayout>
