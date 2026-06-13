@@ -1,0 +1,63 @@
+---
+import { copyabilityLabels, difficultyLabels } from "@/lib/content";
+
+interface Props {
+  href: string;
+  title: string;
+  subtitle: string;
+  authorRole: string;
+  targetLearner: string;
+  estimatedTime: string;
+  difficulty: string;
+  copyability: string;
+  outcomes: string[];
+}
+
+const {
+  href,
+  title,
+  subtitle,
+  authorRole,
+  targetLearner,
+  estimatedTime,
+  difficulty,
+  copyability,
+  outcomes,
+} = Astro.props;
+---
+
+<article class="group flex h-full flex-col gap-4 rounded-2xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-hard-sm)] transition-transform hover:-translate-y-0.5">
+  <div class="flex flex-wrap gap-2">
+    <span class="rounded-full border-2 border-[var(--color-border)] bg-[var(--color-accent)] px-2.5 py-1 font-mono text-xs font-black">
+      {difficultyLabels[difficulty] ?? difficulty}
+    </span>
+    <span class="rounded-full border-2 border-[var(--color-border)] bg-white px-2.5 py-1 font-mono text-xs font-black">
+      {copyabilityLabels[copyability] ?? copyability}
+    </span>
+    <span class="rounded-full border-2 border-[var(--color-border)] bg-white px-2.5 py-1 font-mono text-xs font-black">
+      {estimatedTime}
+    </span>
+  </div>
+  <div>
+    <h2 class="text-2xl font-black leading-tight">
+      <a href={href}>{title}</a>
+    </h2>
+    <p class="mt-3 text-sm leading-6 text-[var(--color-muted)]">{subtitle}</p>
+  </div>
+  <dl class="grid gap-3 text-sm">
+    <div>
+      <dt class="font-mono text-xs font-black uppercase tracking-[0.08em]">作者身份</dt>
+      <dd class="mt-1">{authorRole}</dd>
+    </div>
+    <div>
+      <dt class="font-mono text-xs font-black uppercase tracking-[0.08em]">适合谁</dt>
+      <dd class="mt-1">{targetLearner}</dd>
+    </div>
+  </dl>
+  <div class="mt-auto border-t-2 border-[var(--color-border)] pt-4">
+    <p class="font-mono text-xs font-black uppercase tracking-[0.08em]">做完会得到</p>
+    <ul class="mt-2 grid gap-1 text-sm">
+      {outcomes.slice(0, 3).map((item) => <li>• {item}</li>)}
+    </ul>
+  </div>
+</article>

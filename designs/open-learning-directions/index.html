@@ -1,0 +1,1404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Learning Design Directions</title>
+  <style>
+    :root {
+      --page-bg: #f3f1ea;
+      --ink: #171717;
+      --muted: #66625a;
+      --line: rgba(20, 20, 20, 0.12);
+      --panel: rgba(255, 255, 255, 0.72);
+      --shadow: 0 24px 80px rgba(31, 28, 20, 0.12);
+      --radius: 18px;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --serif: "Newsreader", "Songti SC", "Noto Serif SC", Georgia, serif;
+      --mono: "SFMono-Regular", "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .shell {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(243, 241, 234, 0.88);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .brand-lockup strong {
+      font-size: 16px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .brand-lockup span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .nav-pills a {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 11px;
+      background: rgba(255, 255, 255, 0.58);
+      color: #2d2b27;
+      font-size: 12px;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .nav-pills a:hover {
+      transform: translateY(-1px);
+      background: #fff;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.65fr);
+      gap: 48px;
+      padding: 64px 28px 40px;
+      max-width: 1320px;
+      margin: 0 auto;
+      align-items: end;
+    }
+
+    .intro h1 {
+      margin: 0;
+      max-width: 880px;
+      font-size: clamp(44px, 7vw, 92px);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .intro p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 760px;
+    }
+
+    .intro-note {
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+      color: #47433a;
+      font-size: 14px;
+    }
+
+    .direction-stack {
+      display: grid;
+      gap: 28px;
+      padding: 0 28px 80px;
+      max-width: 1460px;
+      margin: 0 auto;
+    }
+
+    .direction {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .direction-meta {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .direction-meta h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .direction-meta p {
+      margin: 6px 0 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .fit {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 240px;
+    }
+
+    .fit span {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.62);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .mock {
+      min-height: 780px;
+    }
+
+    .mock button,
+    .mock .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      border: 0;
+      cursor: default;
+      white-space: nowrap;
+    }
+
+    .resource-tags,
+    .chip-row,
+    .route-row,
+    .mini-tags,
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .option-a {
+      background: #f6f7f2;
+      color: #162019;
+      font-family: var(--sans);
+    }
+
+    .option-a .app {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      min-height: 780px;
+    }
+
+    .option-a aside {
+      border-right: 1px solid #dce2d6;
+      background: #eef2ea;
+      padding: 28px 22px;
+    }
+
+    .option-a .logo {
+      font-size: 20px;
+      font-weight: 760;
+      line-height: 1.05;
+    }
+
+    .option-a nav {
+      display: grid;
+      gap: 8px;
+      margin-top: 34px;
+    }
+
+    .option-a nav a {
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #4d5b50;
+      font-size: 14px;
+    }
+
+    .option-a nav a.active {
+      background: #dfe8dd;
+      color: #173a2a;
+      font-weight: 650;
+    }
+
+    .option-a .side-note {
+      margin-top: 64px;
+      border: 1px solid #d2dbc8;
+      border-radius: 14px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.48);
+      color: #556154;
+      font-size: 13px;
+    }
+
+    .option-a main {
+      padding: 34px 40px 40px;
+    }
+
+    .option-a header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 38px;
+    }
+
+    .option-a .search {
+      width: min(420px, 100%);
+      border: 1px solid #d5ddcf;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: #fff;
+      color: #6c766d;
+      font-size: 14px;
+    }
+
+    .option-a h3 {
+      margin: 0;
+      max-width: 760px;
+      font-size: 48px;
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .option-a .lead {
+      margin: 14px 0 24px;
+      max-width: 720px;
+      color: #5f695f;
+      font-size: 16px;
+    }
+
+    .option-a .btn {
+      border-radius: 10px;
+      padding: 10px 16px;
+      background: #2f6b4f;
+      color: #fff;
+      font-weight: 650;
+    }
+
+    .option-a .btn.secondary {
+      border: 1px solid #cfd9cb;
+      background: transparent;
+      color: #2f6b4f;
+    }
+
+    .option-a .domain-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      margin-top: 38px;
+    }
+
+    .option-a .domain-card,
+    .option-a .action-panel,
+    .option-a .resource-card {
+      border: 1px solid #d8ded2;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .option-a .domain-card {
+      padding: 24px;
+    }
+
+    .option-a .domain-card h4,
+    .option-a .action-panel h4,
+    .option-a .resource-card h4 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .option-a .stat-row {
+      margin: 18px 0;
+    }
+
+    .option-a .stat-row span {
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f2f5ef;
+      color: #344238;
+      font-size: 13px;
+    }
+
+    .option-a .resource-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .option-a .resource-card {
+      padding: 16px;
+    }
+
+    .option-a .resource-card p,
+    .option-a .action-panel p {
+      margin: 8px 0 0;
+      color: #606a61;
+      font-size: 13px;
+    }
+
+    .option-a .chip {
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: #e8efe6;
+      color: #2f6b4f;
+      font-size: 12px;
+    }
+
+    .option-a .action-panel {
+      padding: 22px;
+    }
+
+    .option-a .steps {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+      counter-reset: step;
+    }
+
+    .option-a .step {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      color: #465248;
+      font-size: 13px;
+    }
+
+    .option-a .step::before {
+      counter-increment: step;
+      content: counter(step);
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 999px;
+      background: #2f6b4f;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .option-b {
+      background: #fbf4e8;
+      color: #1f1710;
+      font-family: var(--serif);
+    }
+
+    .option-b .app {
+      min-height: 780px;
+      padding: 32px 40px 44px;
+    }
+
+    .option-b .paper-head {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 18px;
+      border-top: 2px solid #1f1710;
+      border-bottom: 1px solid #1f1710;
+      padding: 14px 0;
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .option-b .paper-head strong {
+      font-family: var(--serif);
+      font-size: 28px;
+      letter-spacing: 0;
+      text-transform: none;
+      text-align: center;
+    }
+
+    .option-b .paper-head span:last-child {
+      text-align: right;
+    }
+
+    .option-b .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.75fr);
+      gap: 42px;
+      padding: 44px 0 36px;
+      border-bottom: 1px solid rgba(31, 23, 16, 0.25);
+    }
+
+    .option-b h3 {
+      margin: 0;
+      font-size: clamp(48px, 6vw, 86px);
+      line-height: 0.92;
+      letter-spacing: 0;
+    }
+
+    .option-b .lead {
+      margin: 22px 0 0;
+      max-width: 680px;
+      color: #5d4c3b;
+      font-size: 20px;
+      line-height: 1.55;
+    }
+
+    .option-b .editor-note {
+      border-left: 3px solid #b44a2f;
+      padding-left: 18px;
+      color: #4a3a2d;
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+
+    .option-b .columns {
+      display: grid;
+      grid-template-columns: 0.75fr 1fr 1fr;
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .option-b .column {
+      border-top: 1px solid #1f1710;
+      padding-top: 16px;
+    }
+
+    .option-b .column h4 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .option-b .column p,
+    .option-b .column li {
+      color: #5d4c3b;
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+
+    .option-b .index-list {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .option-b .index-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dotted rgba(31, 23, 16, 0.35);
+      padding-bottom: 8px;
+    }
+
+    .option-b .resource-feature {
+      background: #fff8eb;
+      border: 1px solid rgba(31, 23, 16, 0.3);
+      padding: 18px;
+    }
+
+    .option-b .action {
+      margin-top: 14px;
+      border-top: 1px solid rgba(31, 23, 16, 0.28);
+      padding-top: 12px;
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+
+    .option-b .stamp {
+      display: inline-flex;
+      border: 1px solid #b44a2f;
+      color: #b44a2f;
+      padding: 4px 8px;
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .option-c {
+      background: #0b0d0e;
+      color: #f4f7f3;
+      font-family: var(--sans);
+    }
+
+    .option-c .app {
+      min-height: 780px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .option-c .bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      background: rgba(8, 10, 10, 0.82);
+    }
+
+    .option-c .bar strong {
+      font-family: var(--mono);
+      color: #d7ff76;
+      font-size: 14px;
+    }
+
+    .option-c .route-row span {
+      color: rgba(244,247,243,0.62);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .option-c .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(340px, 0.72fr);
+      gap: 28px;
+      padding: 44px 34px;
+    }
+
+    .option-c h3 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(46px, 6vw, 82px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .option-c .lead {
+      max-width: 680px;
+      margin: 20px 0 28px;
+      color: rgba(244,247,243,0.68);
+      font-size: 17px;
+    }
+
+    .option-c .console,
+    .option-c .panel {
+      border: 1px solid rgba(215, 255, 118, 0.24);
+      background: rgba(0, 0, 0, 0.42);
+      box-shadow: 0 0 36px rgba(215, 255, 118, 0.06);
+    }
+
+    .option-c .console {
+      margin-top: 32px;
+      padding: 18px;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .option-c .line {
+      display: flex;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 0;
+    }
+
+    .option-c .line:last-child {
+      border-bottom: 0;
+    }
+
+    .option-c .line span:first-child {
+      color: #d7ff76;
+      min-width: 70px;
+    }
+
+    .option-c .line span:last-child {
+      color: rgba(244,247,243,0.72);
+    }
+
+    .option-c .panel {
+      padding: 22px;
+    }
+
+    .option-c .panel h4 {
+      margin: 0 0 16px;
+      color: #d7ff76;
+      font-family: var(--mono);
+      font-size: 18px;
+    }
+
+    .option-c .task {
+      display: grid;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 14px;
+      margin-bottom: 12px;
+      background: rgba(255,255,255,0.035);
+    }
+
+    .option-c .task strong {
+      font-size: 14px;
+    }
+
+    .option-c .task p {
+      margin: 0;
+      color: rgba(244,247,243,0.62);
+      font-size: 13px;
+    }
+
+    .option-c .chip {
+      border: 1px solid rgba(215,255,118,0.35);
+      border-radius: 4px;
+      padding: 5px 8px;
+      color: #d7ff76;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .option-d {
+      background: #f7f8fb;
+      color: #14161a;
+      font-family: var(--sans);
+    }
+
+    .option-d .app {
+      display: grid;
+      grid-template-columns: 76px 280px minmax(0, 1fr) 320px;
+      min-height: 780px;
+    }
+
+    .option-d .rail {
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      border-right: 1px solid #e2e6ee;
+      padding: 18px 14px;
+      background: #111827;
+    }
+
+    .option-d .dot,
+    .option-d .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .option-d .dot {
+      background: #fff;
+    }
+
+    .option-d .sidebar {
+      border-right: 1px solid #e2e6ee;
+      padding: 24px;
+      background: #fff;
+    }
+
+    .option-d .sidebar h3 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .option-d .filter-group {
+      display: grid;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .option-d .filter-group span {
+      border-radius: 8px;
+      padding: 9px 10px;
+      color: #586071;
+      font-size: 13px;
+    }
+
+    .option-d .filter-group span.active {
+      background: #eef4ff;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+
+    .option-d main {
+      padding: 28px 30px;
+    }
+
+    .option-d .toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .option-d .search {
+      flex: 1;
+      border: 1px solid #dce2ec;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fff;
+      color: #7a8495;
+      font-size: 13px;
+    }
+
+    .option-d h4 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.05;
+    }
+
+    .option-d .resource-table {
+      display: grid;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .option-d .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      border: 1px solid #e1e6ef;
+      border-radius: 12px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .option-d .row strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .option-d .row p {
+      margin: 4px 0 0;
+      color: #667085;
+      font-size: 13px;
+    }
+
+    .option-d .badge {
+      align-self: start;
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: #ecfdf3;
+      color: #027a48;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .option-d .inspector {
+      border-left: 1px solid #e2e6ee;
+      padding: 24px;
+      background: #fff;
+    }
+
+    .option-d .inspector h4 {
+      font-size: 22px;
+    }
+
+    .option-d .checklist {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .option-d .check {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      color: #4b5565;
+      font-size: 13px;
+    }
+
+    .option-d .check::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: #2563eb;
+      box-shadow: inset 0 0 0 5px #dbeafe;
+    }
+
+    .option-e {
+      background: #fcf7ef;
+      color: #273029;
+      font-family: var(--sans);
+    }
+
+    .option-e .app {
+      min-height: 780px;
+      padding: 28px;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(104, 146, 104, 0.18), transparent 24%),
+        radial-gradient(circle at 88% 8%, rgba(207, 157, 93, 0.18), transparent 24%),
+        #fcf7ef;
+    }
+
+    .option-e .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 0 32px;
+    }
+
+    .option-e .nav strong {
+      font-size: 21px;
+    }
+
+    .option-e .nav .links {
+      display: flex;
+      gap: 16px;
+      color: #697468;
+      font-size: 14px;
+    }
+
+    .option-e .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.8fr);
+      gap: 42px;
+      max-width: 1180px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .option-e h3 {
+      margin: 0;
+      font-size: clamp(44px, 6vw, 78px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .option-e .lead {
+      margin: 18px 0 26px;
+      color: #667064;
+      font-size: 18px;
+    }
+
+    .option-e .btn {
+      border-radius: 999px;
+      padding: 11px 18px;
+      background: #517a5b;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .option-e .btn.secondary {
+      border: 1px solid rgba(81,122,91,0.28);
+      background: rgba(255,255,255,0.55);
+      color: #517a5b;
+    }
+
+    .option-e .garden {
+      position: relative;
+      min-height: 500px;
+    }
+
+    .option-e .bubble {
+      position: absolute;
+      display: grid;
+      gap: 8px;
+      width: 230px;
+      border: 1px solid rgba(81,122,91,0.18);
+      border-radius: 26px;
+      padding: 18px;
+      background: rgba(255,255,255,0.78);
+      box-shadow: 0 18px 46px rgba(69, 57, 42, 0.1);
+    }
+
+    .option-e .bubble strong {
+      font-size: 17px;
+    }
+
+    .option-e .bubble p {
+      margin: 0;
+      color: #667064;
+      font-size: 13px;
+    }
+
+    .option-e .bubble.one {
+      left: 20px;
+      top: 26px;
+    }
+
+    .option-e .bubble.two {
+      right: 6px;
+      top: 116px;
+    }
+
+    .option-e .bubble.three {
+      left: 90px;
+      bottom: 40px;
+      width: 280px;
+    }
+
+    .option-e .path {
+      position: absolute;
+      inset: 0;
+      border: 2px dashed rgba(81,122,91,0.25);
+      border-radius: 48% 42% 45% 40%;
+      transform: rotate(-7deg);
+    }
+
+    .option-e .community-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 1180px;
+      margin: 34px auto 0;
+    }
+
+    .option-e .mini {
+      border: 1px solid rgba(81,122,91,0.16);
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255,255,255,0.62);
+    }
+
+    .option-e .mini strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .option-e .mini span {
+      color: #697468;
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .intro,
+      .option-b .hero,
+      .option-c .workspace,
+      .option-e .hero,
+      .option-a .domain-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .option-a .app,
+      .option-d .app {
+        grid-template-columns: 1fr;
+      }
+
+      .option-a aside,
+      .option-d .rail,
+      .option-d .sidebar,
+      .option-d .inspector {
+        display: none;
+      }
+
+      .option-b .columns,
+      .option-e .community-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .direction-meta {
+        flex-direction: column;
+      }
+
+      .fit {
+        justify-content: flex-start;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-pills {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <strong>Open Learning</strong>
+        <span>Design directions gallery</span>
+      </div>
+      <nav class="nav-pills" aria-label="Design direction navigation">
+        <a href="#direction-a">A 知识库</a>
+        <a href="#direction-b">B 杂志</a>
+        <a href="#direction-c">C 开源极客</a>
+        <a href="#direction-d">D 实战工作台</a>
+        <a href="#direction-e">E 温和社区</a>
+      </nav>
+    </header>
+
+    <section class="intro">
+      <div>
+        <h1>Five ways Open Learning could feel.</h1>
+        <p>这些不是最终页面，而是视觉 DNA 选项。每个方向都使用同一套产品结构：领域入口、AI 学习资源库、资源详情、行动指南和贡献反馈。</p>
+      </div>
+      <div class="intro-note">
+        选的时候不用纠结具体文案。重点看：这个产品应该更像知识库、杂志、开源项目、工作台，还是温和学习社区。
+      </div>
+    </section>
+
+    <main class="direction-stack">
+      <section class="direction" id="direction-a" data-screen-label="Direction A Knowledge Library">
+        <div class="direction-meta">
+          <div>
+            <h2>A. 可信知识库</h2>
+            <p>最接近我刚才建议的方向：克制、清晰、像长期维护的开放知识库。适合强调可靠、可检索、可扩展。</p>
+          </div>
+          <div class="fit">
+            <span>最稳妥</span>
+            <span>适合 v1</span>
+            <span>DESIGN.md 推荐基线</span>
+          </div>
+        </div>
+        <div class="mock option-a">
+          <div class="app">
+            <aside>
+              <div class="logo">Open<br />Learning</div>
+              <nav>
+                <a class="active">AI 学习</a>
+                <a>领域入口</a>
+                <a>资源库</a>
+                <a>行动指南</a>
+                <a>贡献反馈</a>
+              </nav>
+              <div class="side-note">
+                领域结构已预留：AI 学习先上线，后续可接入中国古典、个人知识管理等。
+              </div>
+            </aside>
+            <main>
+              <header>
+                <div class="search">搜索资源、阶段、学习目标...</div>
+                <div class="chip-row">
+                  <span class="chip">入门</span>
+                  <span class="chip">实战</span>
+                  <span class="chip">英文</span>
+                </div>
+              </header>
+              <section>
+                <div class="kicker">AI Learning Domain</div>
+                <h3>先找到可靠资源，再知道下一步怎么做。</h3>
+                <p class="lead">Open Learning 不只收藏链接。每个重点资源都带适用说明、可靠性依据和行动指南，帮助学习者把资源转成练习和产出。</p>
+                <div class="chip-row">
+                  <span class="btn">进入 AI 学习资源库</span>
+                  <span class="btn secondary">查看从零开始指南</span>
+                </div>
+              </section>
+              <section class="domain-grid">
+                <div class="domain-card">
+                  <h4>精选资源</h4>
+                  <div class="stat-row">
+                    <span>26 个资源</span>
+                    <span>4 个阶段</span>
+                    <span>13 个行动指南</span>
+                  </div>
+                  <div class="resource-list">
+                    <div class="resource-card">
+                      <h4>OpenAI Cookbook</h4>
+                      <p>适合已经知道基础概念、想把 API 用起来的人。</p>
+                      <div class="mini-tags"><span class="chip">实践</span><span class="chip">有行动指南</span></div>
+                    </div>
+                    <div class="resource-card">
+                      <h4>Hugging Face Course</h4>
+                      <p>系统理解模型、数据集和推理流程的免费课程。</p>
+                      <div class="mini-tags"><span class="chip">进阶</span><span class="chip">英文</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="action-panel">
+                  <h4>行动指南</h4>
+                  <p>资源详情页的核心，不让用户停在“收藏了再说”。</p>
+                  <div class="steps">
+                    <div class="step">用一个真实任务打开资源，而不是从目录第一页开始。</div>
+                    <div class="step">照着示例完成一个可交付产出。</div>
+                    <div class="step">把过程记录为反馈，反哺资源点评。</div>
+                  </div>
+                </div>
+              </section>
+            </main>
+          </div>
+        </div>
+      </section>
+
+      <section class="direction" id="direction-b" data-screen-label="Direction B Editorial Atlas">
+        <div class="direction-meta">
+          <div>
+            <h2>B. 编辑杂志</h2>
+            <p>把 Open Learning 做得更像一本有判断力的学习年鉴。适合强调“真人策展”和“阅读质感”。</p>
+          </div>
+          <div class="fit">
+            <span>编辑感强</span>
+            <span>适合内容品牌</span>
+            <span>更慢更有味道</span>
+          </div>
+        </div>
+        <div class="mock option-b">
+          <div class="app">
+            <div class="paper-head">
+              <span>Vol. 01 / AI Learning</span>
+              <strong>Open Learning</strong>
+              <span>Curated by humans</span>
+            </div>
+            <section class="hero">
+              <div>
+                <span class="stamp">Field Guide</span>
+                <h3>一份给自学者的 AI 学习索引。</h3>
+                <p class="lead">不是课程排行榜，而是一组经过编辑判断的来源、路线与实践建议。你可以从零开始，也可以用它校验自己是否漏掉关键材料。</p>
+              </div>
+              <div class="editor-note">
+                <strong>编辑说明</strong>
+                <p>每个资源的收录都回答三个问题：适合谁、为什么可信、点开以后做什么。</p>
+              </div>
+            </section>
+            <section class="columns">
+              <div class="column">
+                <h4>目录</h4>
+                <ul class="index-list">
+                  <li><span>新手起点</span><b>06</b></li>
+                  <li><span>实践资源</span><b>12</b></li>
+                  <li><span>模型理解</span><b>08</b></li>
+                  <li><span>工具与社区</span><b>10</b></li>
+                </ul>
+              </div>
+              <div class="column">
+                <h4>本期精选</h4>
+                <div class="resource-feature">
+                  <span class="stamp">Recommended</span>
+                  <h4>OpenAI Cookbook</h4>
+                  <p>当你已经知道模型能做什么，但不知道如何把它接进真实任务时，从这里开始。</p>
+                  <div class="action">行动：用一个自己的文本分类任务复现一个 notebook，并写下输入、输出和失败样例。</div>
+                </div>
+              </div>
+              <div class="column">
+                <h4>如何阅读</h4>
+                <p>不要一次性收藏所有链接。先选一个目标，再选一个资源，再完成一个小产出。Open Learning 的价值在于把“看过”变成“做过”。</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="direction" id="direction-c" data-screen-label="Direction C Open Source Geek">
+        <div class="direction-meta">
+          <div>
+            <h2>C. 开源极客</h2>
+            <p>更像开源项目和开发者工具：暗色、命令行、任务感。适合把 AI 学习做成“实战训练场”。</p>
+          </div>
+          <div class="fit">
+            <span>AI 实战感强</span>
+            <span>开发者友好</span>
+            <span>更有技术辨识度</span>
+          </div>
+        </div>
+        <div class="mock option-c">
+          <div class="app">
+            <div class="bar">
+              <strong>open-learning://domains/ai-learning</strong>
+              <div class="route-row">
+                <span>resources</span>
+                <span>guides</span>
+                <span>contribute</span>
+              </div>
+            </div>
+            <div class="workspace">
+              <section>
+                <div class="kicker">AI Learning Protocol</div>
+                <h3>Learn by running the next task.</h3>
+                <p class="lead">每个资源都应该能启动一个行动：复现、改造、验证、记录。Open Learning 把 AI 学习资源整理成可执行任务流。</p>
+                <div class="resource-tags">
+                  <span class="chip">#beginner</span>
+                  <span class="chip">#practice-first</span>
+                  <span class="chip">#open-source</span>
+                </div>
+                <div class="console">
+                  <div class="line"><span>source</span><span>OpenAI Cookbook / examples / embeddings</span></div>
+                  <div class="line"><span>task</span><span>Build a mini semantic search over your own notes.</span></div>
+                  <div class="line"><span>output</span><span>A working demo + 5 failure cases.</span></div>
+                  <div class="line"><span>submit</span><span>Improve this guide for the next learner.</span></div>
+                </div>
+              </section>
+              <aside class="panel">
+                <h4>Action guide</h4>
+                <div class="task">
+                  <strong>01. Fork a real example</strong>
+                  <p>不要从概念文章开始，先拿一个能跑的 notebook。</p>
+                </div>
+                <div class="task">
+                  <strong>02. Replace the toy data</strong>
+                  <p>把示例数据换成你自己的笔记、文章或工作材料。</p>
+                </div>
+                <div class="task">
+                  <strong>03. Publish a learning log</strong>
+                  <p>记录哪里失败、哪里误解、下一步怎么修正。</p>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="direction" id="direction-d" data-screen-label="Direction D Practice Workspace">
+        <div class="direction-meta">
+          <div>
+            <h2>D. 实战工作台</h2>
+            <p>更像一个可操作的资源管理工具：筛选、列表、详情面板、行动清单。适合以后做成高频导航站。</p>
+          </div>
+          <div class="fit">
+            <span>产品工具感</span>
+            <span>适合高频使用</span>
+            <span>少营销感</span>
+          </div>
+        </div>
+        <div class="mock option-d">
+          <div class="app">
+            <div class="rail">
+              <div class="dot"></div>
+              <div class="icon"></div>
+              <div class="icon"></div>
+              <div class="icon"></div>
+            </div>
+            <aside class="sidebar">
+              <h3>AI 学习</h3>
+              <div class="filter-group">
+                <span class="active">全部资源</span>
+                <span>从零开始</span>
+                <span>实战项目</span>
+                <span>模型理解</span>
+                <span>Prompt 训练</span>
+                <span>工具生态</span>
+              </div>
+            </aside>
+            <main>
+              <div class="toolbar">
+                <div class="search">搜索：资源、任务、标签、贡献者</div>
+                <span class="badge">26 resources</span>
+              </div>
+              <h4>资源不是终点，行动才是。</h4>
+              <div class="resource-table">
+                <div class="row">
+                  <div>
+                    <strong>OpenAI Cookbook</strong>
+                    <p>API 实战示例，适合从“知道”转到“能做”。</p>
+                  </div>
+                  <span class="badge">Action guide</span>
+                </div>
+                <div class="row">
+                  <div>
+                    <strong>Hugging Face Course</strong>
+                    <p>理解模型、数据集、训练和推理流程。</p>
+                  </div>
+                  <span class="badge">Free</span>
+                </div>
+                <div class="row">
+                  <div>
+                    <strong>Anthropic Prompt Engineering Guide</strong>
+                    <p>适合用真实任务训练提示词判断力。</p>
+                  </div>
+                  <span class="badge">Practice</span>
+                </div>
+              </div>
+            </main>
+            <aside class="inspector">
+              <h4>行动指南</h4>
+              <p>OpenAI Cookbook / embeddings</p>
+              <div class="checklist">
+                <div class="check">选择一个你自己的资料库。</div>
+                <div class="check">复现语义搜索示例。</div>
+                <div class="check">记录 3 个搜索失败案例。</div>
+                <div class="check">提交补充点评。</div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="direction" id="direction-e" data-screen-label="Direction E Soft Community">
+        <div class="direction-meta">
+          <div>
+            <h2>E. 温和学习社区</h2>
+            <p>更温暖、更适合“终身学习者聚集地”的长期愿景。它不那么工具化，但更有人味。</p>
+          </div>
+          <div class="fit">
+            <span>长期社区感</span>
+            <span>对新手友好</span>
+            <span>偏生活方式</span>
+          </div>
+        </div>
+        <div class="mock option-e">
+          <div class="app">
+            <nav class="nav">
+              <strong>Open Learning</strong>
+              <div class="links">
+                <span>领域</span>
+                <span>资源</span>
+                <span>方法</span>
+                <span>贡献</span>
+              </div>
+            </nav>
+            <section class="hero">
+              <div>
+                <div class="kicker">For lifelong learners</div>
+                <h3>把自学这件事，变成可以互相照亮的路径。</h3>
+                <p class="lead">从 AI 学习开始，收集可靠资源、真实方法和具体行动。以后每个领域都会长出自己的入口和贡献者。</p>
+                <div class="chip-row">
+                  <span class="btn">进入 AI 学习</span>
+                  <span class="btn secondary">贡献一个资源</span>
+                </div>
+              </div>
+              <div class="garden">
+                <div class="path"></div>
+                <div class="bubble one">
+                  <strong>新手入口</strong>
+                  <p>我不知道从哪里开始，但想先完成一个小任务。</p>
+                </div>
+                <div class="bubble two">
+                  <strong>可靠资源</strong>
+                  <p>由真实学习者整理、点评和维护。</p>
+                </div>
+                <div class="bubble three">
+                  <strong>行动建议</strong>
+                  <p>点开资源后，知道第一步做什么，最后交付什么。</p>
+                </div>
+              </div>
+            </section>
+            <section class="community-strip">
+              <div class="mini"><strong>学习者</strong><span>找到起点，不被信息噪音拖住。</span></div>
+              <div class="mini"><strong>熟悉者</strong><span>查漏补缺，也能贡献自己的判断。</span></div>
+              <div class="mini"><strong>维护者</strong><span>把一个领域慢慢整理成公共资产。</span></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

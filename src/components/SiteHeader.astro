@@ -1,0 +1,25 @@
+---
+const navItems = [
+  { href: "/", label: "Open Learning" },
+  { href: "/domains", label: "领域" },
+  { href: "/domains/ai-learning/paths", label: "学习路径" },
+  { href: "/contribute", label: "贡献" },
+  { href: "/about", label: "关于" },
+];
+---
+
+<header class="sticky top-0 z-20 border-b-2 border-[var(--color-border)] bg-[var(--color-neutral)]/95 backdrop-blur">
+  <nav class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-4">
+    <a class="flex items-center gap-2 font-mono text-sm font-black" href="/">
+      <span class="grid size-7 place-items-center rounded-full border-2 border-[var(--color-border)] bg-[var(--color-accent)]">O</span>
+      <span>Open Learning</span>
+    </a>
+    <div class="flex flex-wrap items-center gap-2">
+      {navItems.slice(1).map((item) => (
+        <a class="rounded-full border-2 border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-sm font-bold hover:bg-[var(--color-accent)]" href={item.href}>
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,98 @@
+---
+slug: ai-product-builder
+domainSlug: ai-learning
+title: 用 AI 做一个小产品原型
+subtitle: 从需求、界面、代码到验证，体验一次 AI 辅助构建。
+authorSlug: founder
+authorRole: 项目创建者 / 产品实践者
+authorCredibility: 作者以产品原型和 AI 协作实践为主，不宣称 AI 工程专家。此路径适合想快速体验 AI 构建流程的人。
+targetLearner: 想用 AI 做出一个小工具、小网页或产品原型的人。
+startingPoint: 能描述一个小产品想法；懂一点网页或代码更好，但不是必须。
+goal: 做出一个可以本地运行或在线展示的小原型。
+estimatedTime: 10 天
+difficulty: intermediate
+copyability: copy-with-adjustment
+prerequisites:
+  - 一个具体产品想法
+  - 基础电脑操作能力
+outcomes:
+  - 一个小产品原型
+  - 一份需求说明
+  - 一份测试记录
+resources:
+  - chatgpt
+  - openai-docs
+  - cursor
+  - hugging-face
+steps:
+  - title: 把想法压缩成一个最小功能
+    purpose: 防止一开始就做成大而全产品。
+    instructions:
+      - 写下目标用户和一个核心场景。
+      - 让 AI 帮你砍掉非必要功能。
+    resourceSlugs:
+      - chatgpt
+    task: 产出一份一页需求说明。
+    deliverable: MVP 需求说明。
+    checkpoints:
+      - 只有一个主流程。
+      - 用户完成动作可被观察。
+    estimatedTime: 1 小时
+    commonMistakes:
+      - 同时做登录、评论、推荐和支付。
+  - title: 生成界面草图和内容结构
+    purpose: 先确定用户看见什么，再进入代码。
+    instructions:
+      - 让 AI 根据需求列出页面结构。
+      - 写出每个页面的主要内容槽。
+    resourceSlugs:
+      - chatgpt
+    task: 产出页面结构和首版文案。
+    deliverable: 页面草图说明。
+    checkpoints:
+      - 每个页面都有明确任务。
+      - 没有只为了好看而存在的模块。
+    estimatedTime: 2 小时
+    commonMistakes:
+      - 先写代码，再想用户流程。
+  - title: 用 AI 协助搭建原型
+    purpose: 体验 AI 编程协作，但保持人来验收。
+    instructions:
+      - 把需求拆成小任务，让 AI 一步步实现。
+      - 每完成一步都运行和检查。
+    resourceSlugs:
+      - cursor
+      - openai-docs
+    task: 完成一个可运行原型。
+    deliverable: 本地可运行项目。
+    checkpoints:
+      - 每个主流程可以点击走通。
+      - 没有明显 console error。
+      - 你能解释关键文件负责什么。
+    estimatedTime: 1-2 天
+    commonMistakes:
+      - 一次让 AI 生成整个项目。
+      - 报错后连续乱改，不回到最小复现。
+  - title: 做一次真实测试
+    purpose: 用反馈检验原型是否真的解决问题。
+    instructions:
+      - 找一个人按你的说明使用原型。
+      - 记录他在哪里困惑，哪里顺畅。
+    resourceSlugs:
+      - chatgpt
+    task: 整理测试记录和下一轮改进点。
+    deliverable: 测试笔记。
+    checkpoints:
+      - 至少记录 3 个观察点。
+      - 下一步改进不超过 5 项。
+    estimatedTime: 2 小时
+    commonMistakes:
+      - 只问“好不好”，不观察具体行为。
+adaptationAdvice: 可以替换技术栈或工具，但不要跳过“压缩需求”和“真实测试”。AI 构建的速度越快，越需要小范围验证。
+reflection: AI 能让原型变快，但产品判断仍然来自真实用户和清晰场景。
+featured: true
+createdAt: 2026-06-13
+updatedAt: 2026-06-13
+---
+
+这条路径适合用一个小产品体验 AI 协作，而不是直接追求完整商业产品。

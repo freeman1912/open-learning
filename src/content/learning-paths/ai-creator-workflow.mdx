@@ -1,0 +1,96 @@
+---
+slug: ai-creator-workflow
+domainSlug: ai-learning
+title: 创作者如何用 AI 做一轮资料整理和内容产出
+subtitle: 从选题、资料、结构到初稿，用 AI 搭一个可复用的创作工作流。
+authorSlug: founder
+authorRole: 项目创建者 / 内容创作者
+authorCredibility: 作者长期用 AI 辅助阅读、整理和写作。这条路径记录的是创作工作流，不是 AI 理论学习路线。
+targetLearner: 想用 AI 辅助写文章、做选题、整理资料的创作者。
+startingPoint: 有一个想研究或表达的主题，愿意自己阅读和判断资料。
+goal: 完成一份有来源、有结构、有个人判断的内容草稿。
+estimatedTime: 5 天
+difficulty: beginner
+copyability: copy-directly
+prerequisites:
+  - 有一个具体主题
+outcomes:
+  - 一份资料清单
+  - 一份内容大纲
+  - 一篇可修改的初稿
+resources:
+  - chatgpt
+  - perplexity
+  - notebooklm
+  - anthropic-prompt-library
+steps:
+  - title: 明确选题和读者
+    purpose: 让 AI 协作围绕真实表达目标，而不是泛泛生成内容。
+    instructions:
+      - 写下你想解决的读者问题。
+      - 让 AI 帮你列出 5 个可能角度，再由你选择一个。
+    resourceSlugs:
+      - chatgpt
+    task: 定义一个选题、一类读者和一个核心问题。
+    deliverable: 选题说明。
+    checkpoints:
+      - 读者是谁清楚。
+      - 文章要回答的问题清楚。
+    estimatedTime: 45 分钟
+    commonMistakes:
+      - 选题只有关键词，没有问题。
+  - title: 收集并筛选资料
+    purpose: 避免直接让 AI 编一篇看似完整但没有来源的文章。
+    instructions:
+      - 用带来源的搜索收集 8-12 个资料。
+      - 标注哪些是一手来源，哪些只是评论或二次整理。
+    resourceSlugs:
+      - perplexity
+    task: 建立资料清单。
+    deliverable: 带来源和备注的资料表。
+    checkpoints:
+      - 至少有 3 个一手来源。
+      - 每个资料都有一句为什么保留。
+    estimatedTime: 2 小时
+    commonMistakes:
+      - 资料越多越好，最后不阅读。
+  - title: 基于资料生成结构
+    purpose: 让 AI 帮你组织材料，但不替你判断观点。
+    instructions:
+      - 把资料放入 NotebookLM 或整理给 AI。
+      - 要求 AI 给出结构选项，并指出每个结构适合什么读者。
+    resourceSlugs:
+      - notebooklm
+      - chatgpt
+    task: 生成并选择文章大纲。
+    deliverable: 一份大纲和每节的资料来源。
+    checkpoints:
+      - 每节都有资料支撑。
+      - 大纲里有你的个人判断位置。
+    estimatedTime: 2 小时
+    commonMistakes:
+      - 接受最顺滑的大纲，而不是最有判断的大纲。
+  - title: 写初稿并做事实检查
+    purpose: 把 AI 生成变成可发表前的材料，而不是直接发布。
+    instructions:
+      - 让 AI 按大纲生成初稿。
+      - 逐段检查事实、表达和来源。
+    resourceSlugs:
+      - chatgpt
+      - anthropic-prompt-library
+    task: 完成初稿和修改清单。
+    deliverable: 初稿文档。
+    checkpoints:
+      - 关键事实都有来源。
+      - 至少有一轮人工重写。
+    estimatedTime: 3-4 小时
+    commonMistakes:
+      - AI 写完就发布。
+adaptationAdvice: 可以替换主题和工具，但不要跳过资料来源和人工判断。创作者路径的核心不是更快生成，而是更快组织和验证。
+reflection: AI 能显著加快整理，但人的问题意识决定内容有没有价值。
+featured: true
+createdAt: 2026-06-13
+updatedAt: 2026-06-13
+---
+
+这条路径适合把 AI 放进内容生产流程，而不是让 AI 替代思考。

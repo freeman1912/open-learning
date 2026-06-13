@@ -1,0 +1,61 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { entrySlug, refId } from "@/lib/content";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const resources = await getCollection("resources");
+  return resources.map((resource) => ({
+    params: {
+      domain: entrySlug(refId(resource.data.domainSlug)),
+      resource: entrySlug(resource.id),
+    },
+    props: { resource },
+  }));
+}
+
+const { resource } = Astro.props;
+const domainId = entrySlug(refId(resource.data.domainSlug));
+const relatedIds = new Set(resource.data.relatedPathSlugs.map((path) => entrySlug(refId(path))));
+const paths = (await getCollection("learning-paths")).filter((path) => relatedIds.has(entrySlug(path.id)));
+---
+
+<BaseLayout title={resource.data.title} description={resource.data.summary}>
+  <main class="mx-auto max-w-5xl px-5 py-12">
+    <a class="font-bold underline decoration-[var(--color-accent)] decoration-4 underline-offset-4" href={`/domains/${domainId}/resources`}>
+      ← 返回资源节点
+    </a>
+    <header class="mt-6 rounded-[28px] border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-hard-md)]">
+      <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Resource node</p>
+      <h1 class="mt-3 text-5xl font-black leading-none">{resource.data.title}</h1>
+      <p class="mt-5 text-lg leading-8 text-[var(--color-muted)]">{resource.data.summary}</p>
+      <a class="mt-6 inline-block rounded-full border-2 border-[var(--color-border)] bg-[var(--color-primary)] px-5 py-3 font-bold text-white shadow-[var(--shadow-hard-sm)]" href={resource.data.url} target="_blank" rel="noreferrer">
+        打开外部资源
+      </a>
+    </header>
+
+    <section class="mt-8 grid gap-5 md:grid-cols-2">
+      <div class="rounded-2xl border-2 border-[var(--color-border)] bg-white p-5">
+        <h2 class="text-2xl font-black">为什么收录</h2>
+        <p class="mt-3 leading-7 text-[var(--color-muted)]">{resource.data.trustReason}</p>
+      </div>
+      <div class="rounded-2xl border-2 border-[var(--color-border)] bg-white p-5">
+        <h2 class="text-2xl font-black">如何使用</h2>
+        <p class="mt-3 leading-7"><strong>适合：</strong>{resource.data.bestUsedFor}</p>
+        {resource.data.notGoodFor && <p class="mt-3 leading-7"><strong>不适合：</strong>{resource.data.notGoodFor}</p>}
+      </div>
+    </section>
+
+    <section class="mt-8 rounded-2xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+      <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Used in paths</p>
+      <h2 class="mt-2 text-3xl font-black">出现在哪些路径里</h2>
+      <div class="mt-5 grid gap-3">
+        {paths.map((path) => (
+          <a class="rounded-xl border-2 border-[var(--color-border)] bg-white p-4 font-bold hover:bg-[var(--color-accent)]" href={`/domains/${domainId}/paths/${entrySlug(path.id)}`}>
+            {path.data.title} →
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

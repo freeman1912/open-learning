@@ -1,0 +1,109 @@
+---
+import PathCard from "@/components/PathCard.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { entrySlug, refId } from "@/lib/content";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const domains = await getCollection("domains");
+  return domains.map((domain) => ({ params: { domain: entrySlug(domain.id) }, props: { domain } }));
+}
+
+const { domain } = Astro.props;
+const domainSlug = entrySlug(domain.id);
+const paths = (await getCollection("learning-paths"))
+  .filter((path) => entrySlug(refId(path.data.domainSlug)) === domainSlug)
+  .sort((a, b) => b.data.updatedAt.valueOf() - a.data.updatedAt.valueOf());
+---
+
+<BaseLayout title={`${domain.data.name}：真实学习路径`}>
+  <main class="mx-auto max-w-7xl px-5 py-12">
+    <section class="mb-8">
+      <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Paths / {domain.data.name}</p>
+      <h1 class="mt-3 text-5xl font-black leading-none">{domain.data.name}：真实学习路径</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-8 text-[var(--color-muted)]">
+        这些路径不是标准答案，而是前人留下的走法。你可以先照着做，再按自己的目标调整。
+      </p>
+    </section>
+    <section class="mb-6 grid gap-3 rounded-2xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-4 md:grid-cols-[1fr_auto_auto]">
+      <label class="grid gap-1">
+        <span class="font-mono text-xs font-black uppercase tracking-[0.1em]">搜索路径</span>
+        <input id="path-search" class="rounded-full border-2 border-[var(--color-border)] bg-white px-4 py-2" type="search" placeholder="输入目标、作者、适合人群..." />
+      </label>
+      <label class="grid gap-1">
+        <span class="font-mono text-xs font-black uppercase tracking-[0.1em]">难度</span>
+        <select id="difficulty-filter" class="rounded-full border-2 border-[var(--color-border)] bg-white px-4 py-2">
+          <option value="">全部</option>
+          <option value="beginner">入门</option>
+          <option value="intermediate">进阶</option>
+          <option value="advanced">高级</option>
+        </select>
+      </label>
+      <label class="grid gap-1">
+        <span class="font-mono text-xs font-black uppercase tracking-[0.1em]">可复制程度</span>
+        <select id="copyability-filter" class="rounded-full border-2 border-[var(--color-border)] bg-white px-4 py-2">
+          <option value="">全部</option>
+          <option value="copy-directly">可直接照做</option>
+          <option value="copy-with-adjustment">照做后调整</option>
+          <option value="reference-only">参考</option>
+        </select>
+      </label>
+    </section>
+    <div class="grid gap-5 lg:grid-cols-3">
+      {paths.map((path) => (
+        <div
+          data-path-card
+          data-difficulty={path.data.difficulty}
+          data-copyability={path.data.copyability}
+          data-search={`${path.data.title} ${path.data.subtitle} ${path.data.authorRole} ${path.data.targetLearner} ${path.data.goal}`}
+        >
+          <PathCard
+            href={`/domains/${domainSlug}/paths/${entrySlug(path.id)}`}
+            title={path.data.title}
+            subtitle={path.data.subtitle}
+            authorRole={path.data.authorRole}
+            targetLearner={path.data.targetLearner}
+            estimatedTime={path.data.estimatedTime}
+            difficulty={path.data.difficulty}
+            copyability={path.data.copyability}
+            outcomes={path.data.outcomes}
+          />
+        </div>
+      ))}
+    </div>
+    <p id="path-empty" class="mt-6 hidden rounded-2xl border-2 border-[var(--color-border)] bg-white p-5 font-bold">
+      还没有匹配的学习路径。你可以调整筛选条件，或提交一条你认为值得参考的路径。
+    </p>
+  </main>
+  <script>
+    const searchInput = document.querySelector<HTMLInputElement>("#path-search");
+    const difficultyFilter = document.querySelector<HTMLSelectElement>("#difficulty-filter");
+    const copyabilityFilter = document.querySelector<HTMLSelectElement>("#copyability-filter");
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-path-card]"));
+    const empty = document.querySelector<HTMLElement>("#path-empty");
+
+    function applyFilters() {
+      const query = searchInput?.value.trim().toLowerCase() ?? "";
+      const difficulty = difficultyFilter?.value ?? "";
+      const copyability = copyabilityFilter?.value ?? "";
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const text = card.dataset.search?.toLowerCase() ?? "";
+        const matchesQuery = !query || text.includes(query);
+        const matchesDifficulty = !difficulty || card.dataset.difficulty === difficulty;
+        const matchesCopyability = !copyability || card.dataset.copyability === copyability;
+        const show = matchesQuery && matchesDifficulty && matchesCopyability;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (empty) empty.hidden = visible > 0;
+      empty?.classList.toggle("hidden", visible > 0);
+    }
+
+    searchInput?.addEventListener("input", applyFilters);
+    difficultyFilter?.addEventListener("change", applyFilters);
+    copyabilityFilter?.addEventListener("change", applyFilters);
+  </script>
+</BaseLayout>

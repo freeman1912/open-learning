@@ -1,0 +1,29 @@
+---
+const links = [
+  { href: "/domains/ai-learning/paths", label: "学习路径" },
+  { href: "/domains/ai-learning/resources", label: "资源节点" },
+  { href: "/contribute", label: "贡献路径" },
+  { href: "/about", label: "关于项目" },
+];
+---
+
+<footer class="border-t-2 border-[var(--color-border)] bg-[var(--color-surface)]">
+  <div class="mx-auto grid max-w-7xl gap-6 px-5 py-8 md:grid-cols-[1fr_auto] md:items-end">
+    <div>
+      <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Open Learning</p>
+      <p class="mt-2 max-w-2xl text-sm leading-6 text-[var(--color-muted)]">
+        一个从真实学习路径开始的开放学习地图。资源只是节点，人的走法才是主线。
+      </p>
+    </div>
+    <nav aria-label="页脚导航" class="flex flex-wrap gap-2">
+      {links.map((link) => (
+        <a
+          class="rounded-full border-2 border-[var(--color-border)] bg-white px-3 py-1.5 text-sm font-bold hover:bg-[var(--color-accent)]"
+          href={link.href}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</footer>

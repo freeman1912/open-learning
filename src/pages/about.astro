@@ -1,0 +1,38 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="为什么做 Open Learning">
+  <main class="mx-auto max-w-5xl px-5 py-12">
+    <section class="rounded-[28px] border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-hard-md)] md:p-8">
+      <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">About</p>
+      <h1 class="mt-3 text-5xl font-black leading-none">为什么做 Open Learning</h1>
+      <div class="mt-6 grid gap-5 text-lg leading-8 text-[var(--color-muted)]">
+        <p>
+          资源聚合已经有很多人做了。真正稀缺的不是“哪里还有一个链接”，而是一个真实的人如何开始、如何判断、如何踩坑、如何把资源变成自己的能力。
+        </p>
+        <p>
+          Open Learning 希望让认真学习过的人把路径留下来。这个人不一定必须是专家，只要他诚实说明自己的起点、经验边界和适用对象，他的路径就可能对更早阶段的人有价值。
+        </p>
+        <p>
+          后来者可以先照搬一条路径，在执行过程中加入自己的判断，再慢慢创造自己的学习计划。这里的目标不是制造标准答案，而是让更多可复现的学习方法浮出水面。
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-8 grid gap-5 md:grid-cols-2">
+      <div class="rounded-2xl border-2 border-[var(--color-border)] bg-white p-5">
+        <h2 class="text-2xl font-black">会做什么</h2>
+        <p class="mt-4 leading-7 text-[var(--color-muted)]">
+          真实学习路径、可靠资源节点、行动任务、贡献者经验、可复现的学习方法。
+        </p>
+      </div>
+      <div class="rounded-2xl border-2 border-[var(--color-border)] bg-white p-5">
+        <h2 class="text-2xl font-black">不做什么</h2>
+        <p class="mt-4 leading-7 text-[var(--color-muted)]">
+          不做课程售卖，不做广告流量站，不做泛泛资源大全，不把 AI 生成内容当作核心卖点。
+        </p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
