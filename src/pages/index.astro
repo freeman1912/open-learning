@@ -1,5 +1,5 @@
 ---
-import PathCard from "@/components/PathCard.astro";
+import ResourceCard from "@/components/ResourceCard.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { entrySlug, refId } from "@/lib/content";
 import { getCollection } from "astro:content";
@@ -8,9 +8,9 @@ const domains = await getCollection("domains");
 const activeDomains = domains
   .filter((domain) => domain.data.status === "active")
   .sort((a, b) => a.data.name.localeCompare(b.data.name));
-const paths = (await getCollection("learning-paths"))
-  .filter((path) => path.data.featured)
-  .sort((a, b) => b.data.updatedAt.valueOf() - a.data.updatedAt.valueOf());
+const resources = (await getCollection("resources"))
+  .sort((a, b) => b.data.updatedAt.valueOf() - a.data.updatedAt.valueOf())
+  .slice(0, 6);
 
 const aiDomain = domains.find((domain) => domain.id === "ai-learning");
 ---
@@ -20,17 +20,17 @@ const aiDomain = domains.find((domain) => domain.id === "ai-learning");
     <section class="mx-auto grid max-w-7xl gap-8 px-5 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
       <div class="flex flex-col justify-center gap-7">
         <p class="w-fit rounded-full border-2 border-[var(--color-border)] bg-[var(--color-accent)] px-3 py-1 font-mono text-xs font-black uppercase tracking-[0.1em]">
-          LearningPath first
+          Resource nodes first
         </p>
         <h1 class="max-w-4xl text-5xl font-black leading-none md:text-7xl">
-          跟着真实的人，学会一个领域
+          先找到真正能用的学习资源
         </h1>
         <p class="max-w-2xl text-lg leading-8 text-[var(--color-muted)]">
-          Open Learning 收集的不是一堆链接，而是可照搬、可调整、可复现的学习路径。先看前人怎么学，再走出自己的路线。
+          Open Learning 先收集真正可用的学习资源，并记录它们适合什么场景、怎么用、不要怎么用。路径会从真实使用案例里慢慢长出来。
         </p>
         <div class="flex flex-wrap gap-3">
           <a class="rounded-full border-2 border-[var(--color-border)] bg-[var(--color-primary)] px-5 py-3 font-bold text-white shadow-[var(--shadow-hard-sm)]" href="/domains/ai-learning">
-            进入 AI 学习
+            进入 AI
           </a>
           <a class="rounded-full border-2 border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-3 font-bold" href="/domains">
             浏览全部领域
@@ -45,11 +45,11 @@ const aiDomain = domains.find((domain) => domain.id === "ai-learning");
         <div class="grid gap-4">
           <div class="rounded-2xl border-2 border-[var(--color-border)] bg-white p-5">
             <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Active Domain</p>
-            <h2 class="mt-3 text-3xl font-black">{aiDomain?.data.name ?? "AI 学习"}</h2>
+            <h2 class="mt-3 text-3xl font-black">{aiDomain?.data.name ?? "AI"}</h2>
             <p class="mt-3 leading-7 text-[var(--color-muted)]">{aiDomain?.data.summary}</p>
           </div>
           <div class="grid gap-3 sm:grid-cols-3">
-            {["真实路径", "行动任务", "资源节点"].map((label) => (
+            {["资源截图", "使用场景", "后续路径"].map((label) => (
               <div class="rounded-2xl border-2 border-[var(--color-border)] bg-[var(--color-accent)] p-4 font-mono text-sm font-black">
                 {label}
               </div>
@@ -57,7 +57,7 @@ const aiDomain = domains.find((domain) => domain.id === "ai-learning");
           </div>
           <div class="rounded-2xl border-2 border-[var(--color-border)] bg-white p-5">
             <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Principle</p>
-            <p class="mt-3 text-xl font-black leading-snug">资源不是终点，学习行动才是终点。</p>
+            <p class="mt-3 text-xl font-black leading-snug">先把资源识别清楚，再沉淀真实路径。</p>
           </div>
         </div>
       </div>
@@ -66,9 +66,9 @@ const aiDomain = domains.find((domain) => domain.id === "ai-learning");
     <section class="border-y-2 border-[var(--color-border)] bg-[var(--color-primary)] text-white">
       <div class="mx-auto grid max-w-7xl gap-4 px-5 py-8 md:grid-cols-3">
         {[
-          ["真实路径，而不是链接墙", "每条路径都要说明目标、起点、步骤、资源、任务和产出。"],
-          ["可以照搬，也可以改造", "好的学习路径不是标准答案，而是一个可靠的人留下的走法。"],
-          ["资源服务于行动", "每个资源都应该回答：什么时候用、怎么用、用完要做什么。"],
+          ["截图先行", "资源不只是一行链接，先看到它长什么样、解决什么问题。"],
+          ["点评跟上", "每个资源都要说明适合谁、什么时候用、不要怎么误用。"],
+          ["路径后置", "等真实使用案例足够多，再把它们串成可复现的学习路径。"],
         ].map(([title, text]) => (
           <article class="rounded-2xl border-2 border-white bg-[#202124] p-5">
             <h2 class="text-xl font-black">{title}</h2>
@@ -107,25 +107,24 @@ const aiDomain = domains.find((domain) => domain.id === "ai-learning");
     <section class="mx-auto max-w-7xl px-5 py-12">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Featured paths</p>
-          <h2 class="mt-2 text-3xl font-black">最新学习路径</h2>
+          <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Resource nodes</p>
+          <h2 class="mt-2 text-3xl font-black">先从可用资源开始</h2>
         </div>
-        <a class="rounded-full border-2 border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 font-bold" href="/domains/ai-learning/paths">
-          查看全部
+        <a class="rounded-full border-2 border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 font-bold" href="/domains/ai-learning/resources">
+          查看 AI 资源
         </a>
       </div>
       <div class="grid gap-5 lg:grid-cols-3">
-        {paths.map((path) => (
-          <PathCard
-            href={`/domains/${entrySlug(refId(path.data.domainSlug))}/paths/${entrySlug(path.id)}`}
-            title={path.data.title}
-            subtitle={path.data.subtitle}
-            authorRole={path.data.authorRole}
-            targetLearner={path.data.targetLearner}
-            estimatedTime={path.data.estimatedTime}
-            difficulty={path.data.difficulty}
-            copyability={path.data.copyability}
-            outcomes={path.data.outcomes}
+        {resources.map((resource) => (
+          <ResourceCard
+            href={`/domains/${entrySlug(refId(resource.data.domainSlug))}/resources/${entrySlug(resource.id)}`}
+            title={resource.data.title}
+            summary={resource.data.summary}
+            format={resource.data.format}
+            stage={resource.data.stage}
+            cost={resource.data.cost}
+            screenshot={resource.data.screenshot}
+            screenshotAlt={resource.data.screenshotAlt}
           />
         ))}
       </div>

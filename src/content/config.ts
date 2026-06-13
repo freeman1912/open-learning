@@ -54,6 +54,8 @@ const resources = defineCollection({
     language: z.enum(["zh", "en", "mixed"]),
     cost: z.enum(["free", "paid", "freemium"]),
     stage: z.enum(["starter", "practice", "advanced", "reference"]),
+    screenshot: z.string().optional(),
+    screenshotAlt: z.string().optional(),
     summary: z.string(),
     trustReason: z.string(),
     bestUsedFor: z.string(),

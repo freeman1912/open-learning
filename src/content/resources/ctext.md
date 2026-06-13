@@ -7,6 +7,8 @@ format: tool
 language: mixed
 cost: free
 stage: practice
+screenshot: /images/resources/ctext.png
+screenshotAlt: 中国哲学书电子化计划页面截图
 summary: 古籍文本检索和阅读入口，适合把字词问题放回文献语境里看。
 trustReason: 站点长期提供中文古籍文本、工具、帮助和系统统计等入口，是常用的古籍电子文本平台。
 bestUsedFor: 当你想看某个字词在先秦两汉等文献中的实际用例，或需要快速定位古籍出处时使用。

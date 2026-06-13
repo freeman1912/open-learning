@@ -1,0 +1,51 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  format: string;
+  stage: string;
+  cost: string;
+  screenshot?: string;
+  screenshotAlt?: string;
+}
+
+const { href, title, summary, format, stage, cost, screenshot, screenshotAlt } = Astro.props;
+const fallbackLabel = title.slice(0, 2).toUpperCase();
+---
+
+<a
+  class="group grid overflow-hidden rounded-2xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-hard-sm)] transition-transform hover:-translate-y-0.5 hover:bg-white"
+  href={href}
+>
+  <div class="relative aspect-[16/10] border-b-2 border-[var(--color-border)] bg-white">
+    {
+      screenshot ? (
+        <img
+          src={screenshot}
+          alt={screenshotAlt ?? `${title} 截图`}
+          class="size-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+          loading="lazy"
+        />
+      ) : (
+        <div class="grid size-full place-items-center bg-[var(--color-accent)]">
+          <span class="rounded-full border-2 border-[var(--color-border)] bg-white px-4 py-3 font-mono text-3xl font-black">
+            {fallbackLabel}
+          </span>
+        </div>
+      )
+    }
+    <span class="absolute left-3 top-3 rounded-full border-2 border-[var(--color-border)] bg-[var(--color-accent)] px-2.5 py-1 font-mono text-xs font-black">
+      {stage}
+    </span>
+  </div>
+  <div class="grid gap-3 p-5">
+    <div class="flex flex-wrap gap-2">
+      <span class="rounded-full border-2 border-[var(--color-border)] bg-white px-2 py-1 font-mono text-xs font-black">{format}</span>
+      <span class="rounded-full border-2 border-[var(--color-border)] bg-white px-2 py-1 font-mono text-xs font-black">{cost}</span>
+    </div>
+    <h3 class="text-2xl font-black leading-tight">{title}</h3>
+    <p class="text-sm leading-6 text-[var(--color-muted)]">{summary}</p>
+    <p class="font-bold">查看怎么用 →</p>
+  </div>
+</a>

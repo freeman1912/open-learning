@@ -7,6 +7,8 @@ format: course
 language: en
 cost: free
 stage: starter
+screenshot: /images/resources/learn-prompting.png
+screenshotAlt: Learn Prompting 页面截图
 summary: 系统介绍提示词、模型行为和常见 prompting 技巧。
 trustReason: 内容结构完整，适合作为 prompt 基础概念的补充阅读。
 bestUsedFor: 当你已经做过几个任务，想回头理解 prompt 技巧时使用。

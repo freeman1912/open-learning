@@ -7,6 +7,8 @@ format: tool
 language: zh
 cost: free
 stage: starter
+screenshot: /images/resources/zdic.svg
+screenshotAlt: 汉典资源视觉图
 summary: 常用汉字、词语、成语和部首索引入口，适合日常查字词和快速建立初步认识。
 trustReason: 站点提供汉字、词语、成语、拆分、拼音、笔顺等查询入口，并收录大量汉字和词语。
 bestUsedFor: 当你遇到一个字或词，想先确认基本读音、释义、部首、字形拆分和相关词条时使用。

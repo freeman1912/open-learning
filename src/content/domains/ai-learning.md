@@ -1,7 +1,7 @@
 ---
 slug: ai-learning
-name: AI 学习
-summary: 从真实任务出发学习 AI，而不是先陷入概念、课程和工具列表。
+name: AI
+summary: 从真实工具和具体任务出发理解 AI，而不是先陷入概念、课程和大而全路线图。
 status: active
 featuredPathSlugs:
   - ai-learning-from-zero
@@ -20,4 +20,4 @@ curators:
 updatedAt: 2026-06-13
 ---
 
-AI 学习的首版重点是用真实任务建立感觉：先做出来，再回头补概念。
+AI 领域的首版重点是先收集真正可用的工具、文档和案例入口：先用起来，再回头补概念。

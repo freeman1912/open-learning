@@ -25,13 +25,22 @@ const paths = (await getCollection("learning-paths")).filter((path) => relatedId
     <a class="font-bold underline decoration-[var(--color-accent)] decoration-4 underline-offset-4" href={`/domains/${domainId}/resources`}>
       ← 返回资源节点
     </a>
-    <header class="mt-6 rounded-[28px] border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-hard-md)]">
-      <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Resource node</p>
-      <h1 class="mt-3 text-5xl font-black leading-none">{resource.data.title}</h1>
-      <p class="mt-5 text-lg leading-8 text-[var(--color-muted)]">{resource.data.summary}</p>
-      <a class="mt-6 inline-block rounded-full border-2 border-[var(--color-border)] bg-[var(--color-primary)] px-5 py-3 font-bold text-white shadow-[var(--shadow-hard-sm)]" href={resource.data.url} target="_blank" rel="noreferrer">
-        打开外部资源
-      </a>
+    <header class="mt-6 overflow-hidden rounded-[28px] border-2 border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-hard-md)]">
+      {resource.data.screenshot && (
+        <img
+          src={resource.data.screenshot}
+          alt={resource.data.screenshotAlt ?? `${resource.data.title} 截图`}
+          class="aspect-[16/8] w-full border-b-2 border-[var(--color-border)] object-cover object-top"
+        />
+      )}
+      <div class="p-6">
+        <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Resource node</p>
+        <h1 class="mt-3 text-5xl font-black leading-none">{resource.data.title}</h1>
+        <p class="mt-5 text-lg leading-8 text-[var(--color-muted)]">{resource.data.summary}</p>
+        <a class="mt-6 inline-block rounded-full border-2 border-[var(--color-border)] bg-[var(--color-primary)] px-5 py-3 font-bold text-white shadow-[var(--shadow-hard-sm)]" href={resource.data.url} target="_blank" rel="noreferrer">
+          打开外部资源
+        </a>
+      </div>
     </header>
 
     <section class="mt-8 grid gap-5 md:grid-cols-2">
@@ -47,15 +56,23 @@ const paths = (await getCollection("learning-paths")).filter((path) => relatedId
     </section>
 
     <section class="mt-8 rounded-2xl border-2 border-[var(--color-border)] bg-[var(--color-surface)] p-6">
-      <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Used in paths</p>
-      <h2 class="mt-2 text-3xl font-black">出现在哪些路径里</h2>
-      <div class="mt-5 grid gap-3">
-        {paths.map((path) => (
-          <a class="rounded-xl border-2 border-[var(--color-border)] bg-white p-4 font-bold hover:bg-[var(--color-accent)]" href={`/domains/${domainId}/paths/${entrySlug(path.id)}`}>
-            {path.data.title} →
-          </a>
-        ))}
-      </div>
+      <p class="font-mono text-xs font-black uppercase tracking-[0.12em]">Learning paths</p>
+      <h2 class="mt-2 text-3xl font-black">后续会怎样进入路径</h2>
+      {
+        paths.length > 0 ? (
+          <div class="mt-5 grid gap-3">
+            {paths.map((path) => (
+              <a class="rounded-xl border-2 border-[var(--color-border)] bg-white p-4 font-bold hover:bg-[var(--color-accent)]" href={`/domains/${domainId}/paths/${entrySlug(path.id)}`}>
+                {path.data.title} →
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="mt-4 leading-7 text-[var(--color-muted)]">
+            这个资源还没有绑定到成熟路径。下一步会把真实使用案例沉淀成“如何查证 / 如何练习 / 如何产出”的路径。
+          </p>
+        )
+      }
     </section>
   </main>
 </BaseLayout>

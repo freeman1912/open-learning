@@ -7,6 +7,8 @@ format: community
 language: en
 cost: freemium
 stage: advanced
+screenshot: /images/resources/hugging-face.png
+screenshotAlt: Hugging Face 页面截图
 summary: 模型、数据集和 AI 社区资源集合，适合进阶理解开源 AI 生态。
 trustReason: 开源 AI 社区的重要基础设施之一，覆盖模型、数据集、Spaces 和文档。
 bestUsedFor: 了解开源模型、尝试 demo、查找模型卡和数据集。

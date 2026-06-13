@@ -1,7 +1,6 @@
 ---
-slug: founder
 name: Open Learning Founder
-role: 项目创建者 / AI 学习实践者
+role: 项目创建者 / AI 实践者
 bio: 一个持续使用 AI 工具学习、写作、做项目的自学者。不是 AI 领域专家，但会诚实记录自己的起点、实践过程和踩坑，让更早阶段的人可以参考。
 links: []
 domains:

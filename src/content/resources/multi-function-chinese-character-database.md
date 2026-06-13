@@ -7,6 +7,8 @@ format: tool
 language: zh
 cost: free
 stage: reference
+screenshot: /images/resources/multi-function-chinese-character-database.png
+screenshotAlt: 汉语多功能字库页面截图
 summary: 香港中文大学人文电算研究中心开发的汉字数据库，适合看字形、部件、形义源流和粤普读音资料。
 trustReason: 站点说明其功能包含古文字系形、部件树、形义通解、《说文解字》全文索引、方言读音等，且由高校研究中心长期维护。
 bestUsedFor: 当你想从“这个字是什么意思”进一步追问“这个字的构形、源流和相关音读是什么”时使用。
